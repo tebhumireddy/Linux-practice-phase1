@@ -1,0 +1,2 @@
+Linux learning begins today
+appending text using >> arrow to the existing file

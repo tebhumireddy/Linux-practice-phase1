@@ -1,0 +1,2 @@
+today I learned about listing linux files, paths, permissions and chmod command --rw=rw-r  (owner permissions, group permissions and others permissions
+q
