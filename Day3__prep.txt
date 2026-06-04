@@ -1,0 +1,433 @@
+
+# Linux Journey - Day 3 Notes
+
+## Theme of the Day
+
+Finding and Filtering Information in Linux
+
+As a DevOps Engineer, a large part of the job involves:
+
+* Finding files
+* Searching logs
+* Investigating errors
+* Locating configuration files
+* Filtering useful information from large outputs
+
+Today's focus was on:
+
+1. find
+2. grep
+3. Wildcards
+4. Pipes
+
+---
+
+# 1. Finding Files and Directories using find
+
+The find command is used to search for files and directories.
+
+## Find a file by name
+
+```bash
+find . -name "aplication.log"
+```
+
+Output:
+
+```text
+./aplication.log
+```
+
+Explanation:
+
+* find → search command
+* . → start searching from current directory
+* -name → search by file or directory name
+
+---
+
+## Find a specific directory
+
+```bash
+find . -type d -name "devops"
+```
+
+Output:
+
+```text
+./devops
+```
+
+Explanation:
+
+* -type d → search only directories
+
+---
+
+## Find all files
+
+```bash
+find . -type f
+```
+
+Explanation:
+
+* -type f → search only files
+
+This also showed hidden Git files inside the .git directory.
+
+---
+
+## Find all directories
+
+```bash
+find . -type d
+```
+
+Explanation:
+
+* -type d → search only directories
+
+---
+
+# 2. Wildcards
+
+Wildcards help search for patterns.
+
+## Find all txt files
+
+```bash
+find . -name "*.txt"
+```
+
+Output included:
+
+```text
+./Day1_day2_prep.txt
+./numbers.txt
+./linux_journey_day2.txt
+./java/spring.txt
+```
+
+Explanation:
+
+```text
+* = anything
+```
+
+Examples:
+
+```text
+*.txt  → all text files
+*.sh   → all shell scripts
+*.log  → all log files
+```
+
+---
+
+# 3. Searching Text using grep
+
+grep is used to search inside files.
+
+Syntax:
+
+```bash
+grep "word" filename
+```
+
+---
+
+## Search for a word
+
+```bash
+grep "Application" aplication.log
+```
+
+Output:
+
+```text
+Application log
+Application is down
+```
+
+---
+
+## Ignore case
+
+```bash
+grep -i "application" aplication.log
+```
+
+Output:
+
+```text
+Application log
+Application is down
+```
+
+Explanation:
+
+```text
+-i = ignore case
+```
+
+Matches:
+
+```text
+Application
+application
+APPLICATION
+```
+
+---
+
+## Show line numbers
+
+```bash
+grep -in "application" aplication.log
+```
+
+Output:
+
+```text
+2:Application log
+5:Application is down
+```
+
+Explanation:
+
+```text
+-n = line number
+```
+
+---
+
+## Count matching lines
+
+```bash
+grep -ic "application" aplication.log
+```
+
+Output:
+
+```text
+2
+```
+
+Explanation:
+
+```text
+-c = count
+```
+
+Shows only the number of matching lines.
+
+---
+
+## Search multiple patterns (OR)
+
+```bash
+grep -iE "error|application" aplication.log
+```
+
+Output:
+
+```text
+Error
+Application log
+Application is down
+```
+
+Explanation:
+
+```text
+-E = extended regular expression
+|  = OR
+```
+
+Meaning:
+
+```text
+error OR application
+```
+
+---
+
+# 4. Pipes
+
+Pipe symbol:
+
+```text
+|
+```
+
+Pipe means:
+
+```text
+Output of Command 1
+↓
+Input to Command 2
+```
+
+Example:
+
+```bash
+find . -type f | grep ".txt"
+```
+
+Meaning:
+
+1. Find all files
+2. Send output to grep
+3. Show only lines containing .txt
+
+---
+
+# Important Clarification
+
+Pipe (|) is NOT the same as OR.
+
+Example:
+
+```bash
+find . -type f | grep ".txt"
+```
+
+Pipe:
+
+```text
+Command 1 output → Command 2 input
+```
+
+Example:
+
+```bash
+grep -E "error|application" aplication.log
+```
+
+OR:
+
+```text
+error OR application
+```
+
+These are two completely different uses.
+
+---
+
+# Mistakes Made Today
+
+## Mistake 1
+
+```bash
+find . type f
+```
+
+Error:
+
+```text
+type: No such file or directory
+```
+
+Reason:
+
+Forgot the dash.
+
+Correct:
+
+```bash
+find . -type f
+```
+
+---
+
+## Mistake 2
+
+```bash
+grep ".sh"
+```
+
+Reason:
+
+No file provided.
+
+grep waited for input from terminal.
+
+Needed Ctrl+C to exit.
+
+---
+
+## Mistake 3
+
+```bash
+grep -i "error|application"
+```
+
+Reason:
+
+grep treated it as plain text.
+
+Correct:
+
+```bash
+grep -iE "error|application" aplication.log
+```
+
+---
+
+# Key Takeaways
+
+Use find when:
+
+* Looking for files
+* Looking for directories
+* Searching by filename
+
+Use grep when:
+
+* Searching inside files
+* Looking for errors in logs
+* Filtering output
+
+Use pipes when:
+
+* Combining commands together
+
+Example:
+
+```bash
+find . -type f | grep ".txt"
+```
+
+---
+
+# Day 3 Summary
+
+Commands Learned:
+
+```bash
+find
+grep
+```
+
+Options Learned:
+
+```bash
+-type
+-name
+-i
+-n
+-c
+-E
+```
+
+Concepts Learned:
+
+* File searching
+* Directory searching
+* Wildcards
+* Text filtering
+* Pipes
+* OR conditions in grep
+
+Day 3 completed successfully.
