@@ -1,0 +1,8 @@
+INFO Application Started
+INFO Database Connected
+ERROR Connection Timeout
+INFO User Login
+ERROR Database Connection Failed
+WARN Low Memory
+INFO User Logout
+ERROR Payment Failed
